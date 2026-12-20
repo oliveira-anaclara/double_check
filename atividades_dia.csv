@@ -1,0 +1,7 @@
+numero_atividade,projeto,analista,data,horario,tipo,duracao_min
+1001,Projeto Alfa,Analista A,2026-12-21,08:00,Instalação,90
+1002,Projeto Beta,Analista A,2026-12-21,09:30,Segurança,60
+1003,Projeto Alfa,Analista B,2026-12-21,08:00,Instalação,120
+1004,Projeto Gama,Analista B,2026-12-21,10:00,Equipamentos,60
+1005,Projeto Beta,Analista C,2026-12-21,08:30,Segurança,45
+1006,Projeto Gama,Analista C,2026-12-21,11:00,Instalação,90
