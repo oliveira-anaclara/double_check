@@ -18,5 +18,17 @@ def organizar_por_numero(atividades):
     return resultado
 
 dia_por_numero = organizar_por_numero(dia)
-sitema_por_numero = organizar_por_numero(sistema)
+sistema_por_numero = organizar_por_numero(sistema)
 
+def numeros_que_faltam(origem, destino):
+    faltando = []
+    for numero in origem:
+        if numero not in destino:
+            faltando.append(numero)
+    return faltando
+
+faltando_no_sistema = numeros_que_faltam(dia_por_numero, sistema_por_numero)
+sobrando_no_sistema = numeros_que_faltam(sistema_por_numero, dia_por_numero)
+
+print("Atividades que estão faltando no sistema: ", faltando_no_sistema)
+print("Atividades que estão sobrando no sistema: ", sobrando_no_sistema)
