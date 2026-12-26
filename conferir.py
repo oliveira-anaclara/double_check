@@ -1,5 +1,3 @@
-#lê as duas planilhas
-
 import csv
 
 def ler_atividades(caminho):
@@ -9,7 +7,16 @@ def ler_atividades(caminho):
 dia = ler_atividades("atividades_dia.csv")
 sistema = ler_atividades("sistema_interno.csv")
 
-#mostra quantas atividades tem em cada planilha
-
 print("Atividades na planilha do dia: ", len(dia))
 print("Atividades no sistema interno: ", len(sistema))
+
+def organizar_por_numero(atividades):
+    resultado = {}
+    for atividade in atividades:
+        numero = atividade["numero_atividade"]
+        resultado[numero] = atividade
+    return resultado
+
+dia_por_numero = organizar_por_numero(dia)
+sitema_por_numero = organizar_por_numero(sistema)
+
