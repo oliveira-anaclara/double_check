@@ -50,3 +50,15 @@ def divergencias(origem, destino):
         if campos:
             encontradas[numero] = campos
     return encontradas
+
+def comparar_planilhas(caminho_origem, caminho_destino):
+    origem = organizar_por_numero(ler_atividades(caminho_origem))
+    destino = organizar_por_numero(ler_atividades(caminho_destino))
+    faltando = numeros_que_faltam(origem, destino)
+    sobrando = numeros_que_faltam(destino, origem)
+    divergentes = divergencias(origem, destino)
+    return {"faltando": faltando, "sobrando": sobrando, "divergentes": divergentes}
+
+resultado_solicitacoes = comparar_planilhas("solicitacoes.csv", "atividades_dia.csv")
+resultado_sistema = comparar_planilhas("atividades_dia.csv", "sistema_interno.csv")
+resultado_agenda = comparar_planilhas("atividades_dia.csv", "agendas_analistas.csv")
