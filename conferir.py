@@ -32,3 +32,10 @@ sobrando_no_sistema = numeros_que_faltam(sistema_por_numero, dia_por_numero)
 
 print("Atividades que estão faltando no sistema: ", faltando_no_sistema)
 print("Atividades que estão sobrando no sistema: ", sobrando_no_sistema)
+
+def campos_diferentes(ficha_dia, ficha_sistema):
+    diferentes = []
+    for campo in ficha_dia:
+        if ficha_dia[campo] != ficha_sistema[campo]:
+            diferentes.append(campo)
+    return diferentes
