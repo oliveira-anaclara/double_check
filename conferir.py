@@ -31,6 +31,9 @@ def numeros_que_faltam(origem, destino):
 faltando_no_dia = numeros_que_faltam(solicitacoes_por_numero, dia_por_numero)
 faltando_no_sistema = numeros_que_faltam(dia_por_numero, sistema_por_numero)
 faltando_na_agenda = numeros_que_faltam(dia_por_numero, agenda_por_numero)
+sobrando_no_dia = numeros_que_faltam(dia_por_numero, solicitacoes_por_numero)
+sobrando_no_sistema = numeros_que_faltam(sistema_por_numero, dia_por_numero)
+sobrando_na_agenda = numeros_que_faltam(agenda_por_numero, dia_por_numero)
 
 def campos_diferentes(ficha_origem, ficha_destino):
     diferentes = []
@@ -38,3 +41,12 @@ def campos_diferentes(ficha_origem, ficha_destino):
         if ficha_origem[campo] != ficha_destino[campo]:
             diferentes.append(campo)
     return diferentes
+
+def divergencias(origem, destino):
+    encontradas = {}
+    for numero in origem:
+        if numero in destino:
+            campos = campos_diferentes(origem[numero], destino[numero])
+        if campos:
+            encontradas[numero] = campos
+    return encontradas
