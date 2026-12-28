@@ -1,5 +1,11 @@
 import csv
 
+duracao_por_tipo = {    
+    "Instalação": 90,
+    "Modernização": 60,
+    "Configuração": 30
+}
+
 def ler_atividades(caminho):
     with open(caminho, encoding="utf-8") as arquivo:
         return list(csv.DictReader(arquivo))
@@ -62,3 +68,17 @@ def comparar_planilhas(caminho_origem, caminho_destino):
 resultado_solicitacoes = comparar_planilhas("solicitacoes.csv", "atividades_dia.csv")
 resultado_sistema = comparar_planilhas("atividades_dia.csv", "sistema_interno.csv")
 resultado_agenda = comparar_planilhas("atividades_dia.csv", "agendas_analistas.csv")
+
+def horario_para_minutos(horario):
+    partes = horario.split(":")
+    horas = int(partes[0])
+    minutos = int(partes[1])
+    return horas * 60 + minutos
+
+def intervalo_da_atividade(ficha):
+    inicio = horario_para_minutos(ficha["horario"])
+    fim = inicio + duracao_por_tipo[ficha["tipo"]]
+    return inicio, fim
+
+def intervalos_se_cruzam(inicio_a, fim_a, inicio_b, fim_b):
+    return inicio_a < fim_b and inicio_b < fim_a
